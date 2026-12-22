@@ -100,8 +100,9 @@ public class DriverController {
 	@ApiResponses({
 		@ApiResponse(responseCode = "200", description = "Driver status updated successfully"),
 		@ApiResponse(responseCode = "400", description = "Validation failed"),
+		@ApiResponse(responseCode = "403", description = "Driver is not verified"),
 		@ApiResponse(responseCode = "404", description = "Driver not found"),
-		@ApiResponse(responseCode = "409", description = "Driver must be verified and have a vehicle before going online")
+		@ApiResponse(responseCode = "409", description = "Driver must have a vehicle registered before going online")
 	})
 	@PatchMapping("/{driverId}/status")
 	public ResponseEntity<DriverResponse> updateDriverStatus(@PathVariable("driverId") UUID driverId, @Valid @RequestBody UpdateDriverStatusRequest request) {

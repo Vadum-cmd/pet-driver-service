@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import com.example.driver_service.exception.ConflictException;
+import com.example.driver_service.exception.ForbiddenException;
 import com.example.driver_service.exception.ResourceNotFoundException;
 
 @RestControllerAdvice
@@ -51,5 +52,15 @@ public class GlobalExceptionHandler {
             fieldErrors
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
+    }
+    
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<ErrorResponse> handleForbidden(ForbiddenException ex) {
+    	ErrorResponse error = new ErrorResponse(
+    		HttpStatus.FORBIDDEN.value(),
+    		HttpStatus.FORBIDDEN.getReasonPhrase(),
+    		ex.getMessage()
+    	);
+    	return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
     }
 }

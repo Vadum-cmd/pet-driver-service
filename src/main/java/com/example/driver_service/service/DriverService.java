@@ -18,6 +18,7 @@ import com.example.driver_service.dto.response.DriverDocumentResponse;
 import com.example.driver_service.dto.response.DriverResponse;
 import com.example.driver_service.dto.response.VehicleResponse;
 import com.example.driver_service.exception.ConflictException;
+import com.example.driver_service.exception.ForbiddenException;
 import com.example.driver_service.exception.ResourceNotFoundException;
 import com.example.driver_service.mapper.DriverDocumentMapper;
 import com.example.driver_service.mapper.DriverMapper;
@@ -130,7 +131,7 @@ public class DriverService {
 
 		if (Boolean.TRUE.equals(request.isOnline())) {
 			if (driver.getVerificationStatus() != VerificationStatus.VERIFIED) {
-				throw new ConflictException("Driver must be verified before going online");
+				throw new ForbiddenException("Driver must be verified before going online");
 			}
 			if (driver.getVehicle() == null) {
 				throw new ConflictException("Driver must have a vehicle registered before going online");
