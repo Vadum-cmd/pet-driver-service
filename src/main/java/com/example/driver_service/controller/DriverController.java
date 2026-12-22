@@ -32,7 +32,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/drivers")
 @RequiredArgsConstructor
@@ -47,6 +49,7 @@ public class DriverController {
 	})
 	@PostMapping
 	public ResponseEntity<DriverResponse> registerDriver(@Valid @RequestBody RegisterDriverRequest request) {
+		log.info("POST /api/drivers");
 		DriverResponse response = driverService.registerDriver(request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
@@ -58,6 +61,7 @@ public class DriverController {
 	})
 	@GetMapping("/{id}")
 	public ResponseEntity<DriverResponse> getDriverById(@PathVariable("id") UUID id) {
+		log.info("GET /api/drivers/{}", id);
 		return ResponseEntity.ok(driverService.getDriverById(id));
 	}
 
@@ -71,6 +75,7 @@ public class DriverController {
 	})
 	@PutMapping("/{driverId}/vehicle")
 	public ResponseEntity<VehicleResponse> addOrUpdateVehicle(@PathVariable("driverId") UUID driverId, @Valid @RequestBody VehicleRequest request) {
+		log.info("PUT /api/drivers/{}/vehicle", driverId);
 		return ResponseEntity.ok(driverService.addOrUpdateVehicle(driverId, request));
 	}
 
@@ -82,6 +87,7 @@ public class DriverController {
 	})
 	@PostMapping("/{driverId}/documents")
 	public ResponseEntity<DriverDocumentResponse> uploadDocument(@PathVariable("driverId") UUID driverId, @Valid @RequestBody DriverDocumentRequest request) {
+		log.info("POST /api/drivers/{}/documents", driverId);
 		DriverDocumentResponse response = driverService.uploadDocument(driverId, request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
@@ -93,6 +99,7 @@ public class DriverController {
 	})
 	@PatchMapping("/{driverId}/verify")
 	public ResponseEntity<DriverResponse> verifyDriver(@PathVariable("driverId") UUID driverId) {
+		log.info("PATCH /api/drivers/{}/verify", driverId);
 		return ResponseEntity.ok(driverService.verifyDriver(driverId));
 	}
 
@@ -106,6 +113,7 @@ public class DriverController {
 	})
 	@PatchMapping("/{driverId}/status")
 	public ResponseEntity<DriverResponse> updateDriverStatus(@PathVariable("driverId") UUID driverId, @Valid @RequestBody UpdateDriverStatusRequest request) {
+		log.info("PATCH /api/drivers/{}/status", driverId);
 		return ResponseEntity.ok(driverService.updateDriverStatus(driverId, request));
 	}
 
@@ -117,6 +125,7 @@ public class DriverController {
 	})
 	@PatchMapping("/{driverId}/location")
 	public ResponseEntity<DriverResponse> updateLocation(@PathVariable("driverId") UUID driverId, @Valid @RequestBody UpdateLocationRequest request) {
+		log.info("PATCH /api/drivers/{}/location", driverId);
 		return ResponseEntity.ok(driverService.updateLocation(driverId, request));
 	}
 
@@ -127,6 +136,7 @@ public class DriverController {
 	})
 	@GetMapping("/available")
 	public ResponseEntity<List<AvailableDriverResponse>> getAvailableDrivers(@RequestParam CarClass carClass) {
+		log.info("GET /api/drivers/available");
 		return ResponseEntity.ok(driverService.getAvailableDrivers(carClass));
 	}
 }

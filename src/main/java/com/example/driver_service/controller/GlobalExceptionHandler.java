@@ -16,10 +16,14 @@ import com.example.driver_service.exception.ConflictException;
 import com.example.driver_service.exception.ForbiddenException;
 import com.example.driver_service.exception.ResourceNotFoundException;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 	@ExceptionHandler(ResourceNotFoundException.class)
 	public ResponseEntity<ErrorResponse> handleNotFound(ResourceNotFoundException ex) {
+		log.warn("Resource not found: {}", ex.getMessage());
 		ErrorResponse error = new ErrorResponse(
 				HttpStatus.NOT_FOUND.value(),
 				HttpStatus.NOT_FOUND.getReasonPhrase(),
@@ -30,7 +34,8 @@ public class GlobalExceptionHandler {
 	
 	@ExceptionHandler(ConflictException.class)
     public ResponseEntity<ErrorResponse> handleConflict(ConflictException ex) {
-        ErrorResponse error = new ErrorResponse(
+		log.warn("Conflict: {}", ex.getMessage());
+		ErrorResponse error = new ErrorResponse(
             HttpStatus.CONFLICT.value(),
             HttpStatus.CONFLICT.getReasonPhrase(),
             ex.getMessage()
@@ -43,7 +48,8 @@ public class GlobalExceptionHandler {
         Map<String, String> fieldErrors = new HashMap<>();
         ex.getBindingResult().getFieldErrors()
             .forEach(err -> fieldErrors.put(err.getField(), err.getDefaultMessage()));
-
+        log.warn("Validation failed for {} field(s): {}", fieldErrors.size(), fieldErrors);
+        
         ErrorResponse error = new ErrorResponse(
             HttpStatus.BAD_REQUEST.value(),
             HttpStatus.BAD_REQUEST.getReasonPhrase(),
@@ -56,6 +62,7 @@ public class GlobalExceptionHandler {
     
     @ExceptionHandler(ForbiddenException.class)
     public ResponseEntity<ErrorResponse> handleForbidden(ForbiddenException ex) {
+    	log.warn("Forbidden: {}", ex.getMessage());
     	ErrorResponse error = new ErrorResponse(
     		HttpStatus.FORBIDDEN.value(),
     		HttpStatus.FORBIDDEN.getReasonPhrase(),
